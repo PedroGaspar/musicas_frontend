@@ -10,11 +10,13 @@ const inputDuracao = document.getElementById("duracao");
 const botaoCadastrar = document.getElementById("botaoCadastrar");
 
 async function cadastrarMusica() {
-    const titulo = inputTitulo.value;
-    const artista = inputArtista.value;
-    const genero = inputGenero.value;
-    const ano = Number(inputAno.value);
-    const duracao = Number(inputDuracao.value);
+    const musica = {
+        titulo: inputTitulo.value,
+        artista: inputArtista.value,
+        genero: inputGenero.value,
+        ano: Number(inputAno.value),
+        duracao: Number(inputDuracao.value)
+    };
 
     try {
         const resposta = await fetch(`${urlBackend}/cadastrar`, {
@@ -22,27 +24,24 @@ async function cadastrarMusica() {
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({
-                titulo,
-                artista,
-                genero,
-                ano,
-                duracao
-            })
+            body: JSON.stringify(musica)
         });
 
+        const resultado = await resposta.text();
+
+        console.log("Status:", resposta.status);
+        console.log("Resposta do servidor:", resultado);
+
         if (!resposta.ok) {
-            const erro = await resposta.text();
-            console.log(erro);
-            throw new Error("Erro ao cadastrar música!");
+            throw new Error(resultado || "Erro ao cadastrar música!");
         }
 
         alert("Música cadastrada com sucesso!");
         window.location.href = "index.html";
 
     } catch (error) {
-        console.log(error);
-        alert("Erro ao cadastrar música!");
+        console.error("Erro no cadastro:", error);
+        alert("Erro ao cadastrar: " + error.message);
     }
 }
 

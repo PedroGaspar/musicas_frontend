@@ -1,5 +1,5 @@
 
-const urlBackend = "musicasbackend-ph2a.vercel.app";
+const urlBackend = "https://musicasbackend-psi.vercel.app";
 
 const inputTitulo = document.getElementById("titulo");
 const inputArtista = document.getElementById("artista");
